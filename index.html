@@ -1,425 +1,131 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Asistencia — Control</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rosas Elegantes</title>
 
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body{
-      font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      background:#f6f7fb;
-      color:#102a43;
-      padding: 16px;
-      line-height: 1.5;
-    }
-    .container{
-      max-width: 1000px;
-      margin: 0 auto;
-      display: grid;
-      gap: 16px;
-    }
-    header{
-      background: white;
-      border: 1px solid #e6e8f0;
-      border-radius: 14px;
-      padding: 16px;
-      display:flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    header h1{ font-size: 20px; font-weight: 700; }
-    .pill{
-      background:#e8fbf3;
-      color:#0c6b4f;
-      border:1px solid #c9f2e1;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 13px;
-    }
-    .card{
-      background: white;
-      border: 1px solid #e6e8f0;
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .grid2{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    @media (max-width: 700px){
-      .grid2{ grid-template-columns: 1fr; }
-    }
-    label{
-      display:block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color:#344e5c;
-    }
-    select, input{
-      width:100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border:1px solid #d8dbe6;
-      outline: none;
-      font-size: 15px;
-      background:#fff;
-    }
-    button{
-      padding: 13px 16px;
-      border-radius: 10px;
-      border: none;
-      background:#185fa5;
-      color:white;
-      font-weight: 700;
-      cursor: pointer;
-      font-size: 15px;
-      transition: all 0.2s;
-    }
-    button:hover:not(:disabled){ background:#1a6bc0; }
-    button:disabled{
-      opacity:0.6;
-      cursor:not-allowed;
-    }
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff0f5;
+}
 
-    .alumnos{
-      display:flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .rowAlumno{
-      display:grid;
-      grid-template-columns: 1fr 180px;
-      gap: 12px;
-      align-items: center;
-      padding: 12px 14px;
-      border: 1px solid #e6e8f0;
-      border-radius: 12px;
-      background: #fbfcff;
-    }
-    @media (max-width: 700px){
-      .rowAlumno{ grid-template-columns: 1fr; }
-    }
-    .nombre{
-      font-weight: 700;
-      color:#0f2f44;
-      font-size: 15.5px;
-    }
-    .selectEstado{
-      display:flex;
-      gap: 8px;
-    }
-    .estadoBtn{
-      flex:1;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border:1px solid #d8dbe6;
-      background:#fff;
-      font-weight: 700;
-      cursor:pointer;
-      font-size: 14px;
-      transition: all 0.2s;
-    }
-    .estadoPresente.active{
-      border-color:#10b981;
-      background:#eafff5;
-      color:#0a6a49;
-    }
-    .estadoAusente.active{
-      border-color:#f97316;
-      background:#fff3ed;
-      color:#9a3412;
-    }
+/* HEADER */
+header {
+    background: #d6336c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
 
-    .actions{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 700px){
-      .actions{ grid-template-columns: 1fr; }
-    }
+/* CONTENEDOR */
+.container {
+    padding: 20px;
+    text-align: center;
+}
 
-    .msg{
-      padding: 12px 16px;
-      border-radius: 12px;
-      font-weight: 600;
-      display:none;
-      margin-top: 12px;
-    }
-    .msg.ok{ display:block; background:#ecfdf5; color:#065f46; border:1px solid #bbf7d0; }
-    .msg.err{ display:block; background:#fff1f2; color:#9f1239; border:1px solid #fecaca; }
+/* TARJETAS */
+.card {
+    background: white;
+    margin: 15px auto;
+    padding: 15px;
+    max-width: 300px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
 
-    .footerHint{
-      font-size: 13px;
-      color:#6b7280;
-      margin-top: 12px;
-    }
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
 
-    .fecha{
-      font-size: 14px;
-      color: #64748b;
-      font-weight: 500;
-    }
-  </style>
+.price {
+    font-size: 20px;
+    color: #d6336c;
+    margin: 10px 0;
+}
+
+/* BOTONES */
+button {
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #1ebe5d;
+}
+
+/* FOOTER */
+footer {
+    background: #d6336c;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+</style>
+
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Control de Asistencia</h1>
-      <div>
-        <span class="pill">Por curso · Hoja: ASISTENCIA</span>
-        <span class="fecha" id="fechaActual"></span>
-      </div>
-    </header>
+
+<header>
+    <h1>🌹 Rosas Elegantes</h1>
+    <p>Las mejores rosas para toda ocasión</p>
+</header>
+
+<div class="container">
 
     <div class="card">
-      <div class="grid2">
-        <div>
-          <label for="cursoSelect">Curso</label>
-          <select id="cursoSelect">
-            <option value="">Cargando cursos…</option>
-          </select>
-        </div>
-        <div>
-          <label for="materiaInput">Materia</label>
-          <input id="materiaInput" type="text" placeholder="Ej: Lengua, Matemática, Sociales..." />
-        </div>
-      </div>
-
-      <div style="height:16px;"></div>
-
-      <div class="actions">
-        <button id="btnCargarAlumnos" type="button">Cargar alumnos</button>
-        <button id="btnGuardar" type="button" disabled>Guardar asistencia</button>
-      </div>
-
-      <div id="msg" class="msg"></div>
-
-      <div class="footerHint">
-        Selecciona <b>Presente</b> o <b>Ausente</b> para cada alumno antes de guardar.
-      </div>
+        <img src="https://source.unsplash.com/300x200/?roses" alt="Rosas rojas">
+        <h3>Ramo Clásico</h3>
+        <p>12 rosas rojas frescas</p>
+        <div class="price">Bs. 50</div>
+        <button onclick="enviarPedido('Ramo Clásico - 12 rosas rojas Bs.50')">
+            Pedir por WhatsApp
+        </button>
     </div>
 
     <div class="card">
-      <h2 style="font-size:15px; margin-bottom:12px; color:#344e5c;">Alumnos (<span id="contadorAlumnos">0</span>)</h2>
-      <div id="alumnosContainer" class="alumnos"></div>
+        <img src="https://source.unsplash.com/300x200/?bouquet" alt="Rosas bouquet">
+        <h3>Ramo Premium</h3>
+        <p>24 rosas con decoración</p>
+        <div class="price">Bs. 90</div>
+        <button onclick="enviarPedido('Ramo Premium - 24 rosas Bs.90')">
+            Pedir por WhatsApp
+        </button>
     </div>
-  </div>
 
-  <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9-cuOixzU4aabbQL0g7FHyyTc2ovO80Y5NCFxqtU39UUDcNk94-Um2WRRAaZ5suui/exec";
+    <div class="card">
+        <img src="https://source.unsplash.com/300x200/?flowers" alt="Caja de rosas">
+        <h3>Caja Especial</h3>
+        <p>Rosas en caja de regalo</p>
+        <div class="price">Bs. 120</div>
+        <button onclick="enviarPedido('Caja Especial de rosas Bs.120')">
+            Pedir por WhatsApp
+        </button>
+    </div>
 
-    let alumnosActuales = [];
-    let asistenciaPorNombre = {};
+</div>
 
-    const cursoSelect = document.getElementById("cursoSelect");
-    const materiaInput = document.getElementById("materiaInput");
-    const btnCargarAlumnos = document.getElementById("btnCargarAlumnos");
-    const btnGuardar = document.getElementById("btnGuardar");
-    const alumnosContainer = document.getElementById("alumnosContainer");
-    const msg = document.getElementById("msg");
-    const contadorAlumnos = document.getElementById("contadorAlumnos");
-    const fechaActual = document.getElementById("fechaActual");
+<footer>
+    <p>📞 Pedidos al 64436128</p>
+</footer>
 
-    // Mostrar fecha actual
-    function mostrarFecha() {
-      const hoy = new Date();
-      const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-      fechaActual.textContent = hoy.toLocaleDateString('es-ES', opciones);
-    }
+<script>
+function enviarPedido(producto) {
+    let numero = "59164436128"; // Bolivia +591
+    let mensaje = "Hola, quiero pedir: " + producto;
+    let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+}
+</script>
 
-    function showMsg(kind, text) {
-      msg.className = `msg ${kind}`;
-      msg.textContent = text;
-      msg.style.display = "block";
-    }
-
-    function clearMsg() {
-      msg.style.display = "none";
-      msg.textContent = "";
-    }
-
-    // Función callWS con POST (recomendado)
-    async function callWS(accion, payload = {}) {
-      try {
-        const response = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ accion, ...payload })
-        });
-
-        if (!response.ok) throw new Error(`Error HTTP: ${response.status}`);
-
-        const data = await response.json();
-        if (data.error) throw new Error(data.error);
-        return data;
-      } catch (err) {
-        console.error(err);
-        throw err;
-      }
-    }
-
-    function renderAlumnos(alumnos) {
-      alumnosContainer.innerHTML = "";
-      asistenciaPorNombre = {};
-      alumnosActuales = alumnos;
-
-      contadorAlumnos.textContent = alumnos.length;
-
-      if (alumnos.length === 0) {
-        alumnosContainer.innerHTML = "<p style='text-align:center; color:#64748b; padding:20px;'>No hay alumnos en este curso.</p>";
-        btnGuardar.disabled = true;
-        return;
-      }
-
-      alumnos.forEach(nombre => {
-        const row = document.createElement("div");
-        row.className = "rowAlumno";
-
-        const left = document.createElement("div");
-        left.className = "nombre";
-        left.textContent = nombre;
-
-        const right = document.createElement("div");
-        right.className = "selectEstado";
-
-        const btnP = document.createElement("button");
-        btnP.className = "estadoBtn estadoPresente";
-        btnP.textContent = "Presente";
-
-        const btnA = document.createElement("button");
-        btnA.className = "estadoBtn estadoAusente";
-        btnA.textContent = "Ausente";
-
-        function setEstado(estado) {
-          asistenciaPorNombre[nombre] = estado;
-          btnP.classList.toggle("active", estado === "Presente");
-          btnA.classList.toggle("active", estado === "Ausente");
-
-          // Habilitar botón guardar solo si todos tienen estado
-          const todosMarcados = alumnosActuales.every(n => asistenciaPorNombre[n]);
-          btnGuardar.disabled = !todosMarcados;
-        }
-
-        btnP.addEventListener("click", () => setEstado("Presente"));
-        btnA.addEventListener("click", () => setEstado("Ausente"));
-
-        right.append(btnP, btnA);
-        row.append(left, right);
-        alumnosContainer.appendChild(row);
-      });
-
-      btnGuardar.disabled = true;
-    }
-
-    async function cargarCursos() {
-      try {
-        const data = await callWS("listarCursos");
-        const cursos = data.cursos || [];
-
-        cursoSelect.innerHTML = '<option value="">Selecciona un curso…</option>';
-
-        cursos.forEach(curso => {
-          const opt = document.createElement("option");
-          opt.value = curso;
-          opt.textContent = curso;
-          cursoSelect.appendChild(opt);
-        });
-      } catch (err) {
-        showMsg("err", "Error al cargar cursos: " + err.message);
-      }
-    }
-
-    async function cargarAlumnosPorCurso() {
-      clearMsg();
-      const curso = cursoSelect.value;
-      if (!curso) return showMsg("err", "Por favor selecciona un curso.");
-
-      const materia = materiaInput.value.trim();
-      if (!materia) return showMsg("err", "Escribe el nombre de la materia.");
-
-      try {
-        btnCargarAlumnos.disabled = true;
-        btnCargarAlumnos.textContent = "Cargando...";
-
-        const data = await callWS("listarAlumnosPorCurso", { curso });
-        renderAlumnos(data.alumnos || []);
-
-        if (data.alumnos && data.alumnos.length > 0) {
-          showMsg("ok", `✅ ${data.alumnos.length} alumnos cargados`);
-        } else {
-          showMsg("err", "No se encontraron alumnos para este curso.");
-        }
-      } catch (err) {
-        showMsg("err", "Error al cargar alumnos: " + err.message);
-      } finally {
-        btnCargarAlumnos.disabled = false;
-        btnCargarAlumnos.textContent = "Cargar alumnos";
-      }
-    }
-
-    async function guardarAsistencia() {
-      clearMsg();
-      const curso = cursoSelect.value;
-      const materia = materiaInput.value.trim();
-
-      if (!curso) return showMsg("err", "Selecciona un curso.");
-      if (!materia) return showMsg("err", "Escribe la materia.");
-
-      const faltan = alumnosActuales.filter(n => !asistenciaPorNombre[n]);
-      if (faltan.length > 0) {
-        return showMsg("err", `Faltan marcar: \( {faltan.slice(0, 4).join(", ")} \){faltan.length > 4 ? "..." : ""}`);
-      }
-
-      try {
-        btnGuardar.disabled = true;
-        btnGuardar.textContent = "Guardando...";
-
-        const payload = {
-          curso,
-          materia,
-          fecha: new Date().toISOString().split("T")[0],
-          asistencia: asistenciaPorNombre
-        };
-
-        const data = await callWS("guardarAsistencia", payload);
-
-        showMsg("ok", `✅ Asistencia guardada correctamente (${data.guardados || 0} registros)`);
-
-        // Resetear después de guardar exitosamente (opcional)
-        setTimeout(() => {
-          btnGuardar.disabled = false;
-          btnGuardar.textContent = "Guardar asistencia";
-        }, 2500);
-
-      } catch (err) {
-        btnGuardar.disabled = false;
-        btnGuardar.textContent = "Guardar asistencia";
-        showMsg("err", "Error al guardar: " + err.message);
-      }
-    }
-
-    // Eventos
-    btnCargarAlumnos.addEventListener("click", cargarAlumnosPorCurso);
-    btnGuardar.addEventListener("click", guardarAsistencia);
-
-    // Inicializar
-    function init() {
-      mostrarFecha();
-      btnCargarAlumnos.disabled = false;
-      btnGuardar.disabled = true;
-      cargarCursos();
-    }
-
-    window.onload = init;
-  </script>
 </body>
 </html>
